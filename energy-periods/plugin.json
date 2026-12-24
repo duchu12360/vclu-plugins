@@ -1,0 +1,129 @@
+{
+  "id": "energy-periods",
+  "name": "Energy Periods",
+  "version": "1.0.0",
+  "description": "Energia dziś / miesiąc / rok i wykresy historii z licznika energii (Supla, Afore, dowolny plugin z sensorami energii)",
+  "api": 2,
+  "permissions": {},
+  "author": "vCLU Team",
+  "license": "MIT",
+  "docs": [
+    {
+      "title": "Documentation",
+      "file": "README.md"
+    }
+  ],
+  "requires": {
+    "vclu": ">=1.13.0"
+  },
+  "config": {
+    "sourcePlugin": {
+      "type": "string",
+      "default": "@vclu/supla-power-meter",
+      "description": "Plugin licznika (np. @vclu/supla-power-meter) — jego sensory energii są sumowane"
+    },
+    "forwardSensor": {
+      "type": "string",
+      "default": "energy",
+      "description": "Nazwa sensora energii pobranej w pluginie licznika"
+    },
+    "reverseSensor": {
+      "type": "string",
+      "default": "reverseEnergy",
+      "description": "Nazwa sensora energii oddanej (puste = brak)"
+    },
+    "price": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "description": "Cena za kWh (0 = nie licz kosztu)"
+    },
+    "interval": {
+      "type": "number",
+      "default": 60,
+      "min": 10,
+      "max": 3600,
+      "description": "Interwał przeliczania w sekundach"
+    }
+  },
+  "exports": {
+    "objects": {
+      "energy": {
+        "type": "EnergyPeriodsData",
+        "description": "Okresy energii i punkty historii"
+      }
+    },
+    "sensors": [
+      {
+        "id": "today",
+        "type": "number",
+        "unit": "kWh",
+        "description": "Energia pobrana dziś"
+      },
+      {
+        "id": "month",
+        "type": "number",
+        "unit": "kWh",
+        "description": "Energia pobrana w tym miesiącu"
+      },
+      {
+        "id": "year",
+        "type": "number",
+        "unit": "kWh",
+        "description": "Energia pobrana w tym roku"
+      },
+      {
+        "id": "todayReverse",
+        "type": "number",
+        "unit": "kWh",
+        "description": "Energia oddana dziś"
+      },
+      {
+        "id": "monthReverse",
+        "type": "number",
+        "unit": "kWh",
+        "description": "Energia oddana w tym miesiącu"
+      },
+      {
+        "id": "yearReverse",
+        "type": "number",
+        "unit": "kWh",
+        "description": "Energia oddana w tym roku"
+      },
+      {
+        "id": "costToday",
+        "type": "number",
+        "unit": "",
+        "description": "Koszt pobranej energii dziś"
+      },
+      {
+        "id": "costMonth",
+        "type": "number",
+        "unit": "",
+        "description": "Koszt pobranej energii w tym miesiącu"
+      },
+      {
+        "id": "costYear",
+        "type": "number",
+        "unit": "",
+        "description": "Koszt pobranej energii w tym roku"
+      },
+      {
+        "id": "ready",
+        "type": "sensor",
+        "description": "Status gotowości (0/1)"
+      }
+    ],
+    "events": [
+      {
+        "name": "energy-periods:updated",
+        "description": "Wartości okresów zostały przeliczone"
+      },
+      {
+        "name": "energy-periods:day",
+        "description": "Zmiana doby — punkty okresu zapisane"
+      }
+    ]
+  }
+}

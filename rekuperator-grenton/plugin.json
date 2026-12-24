@@ -1,0 +1,148 @@
+{
+  "id": "rekuperator-grenton",
+  "name": "Rekuperator Grenton",
+  "version": "1.0.0",
+  "description": "Rekuperator wentylacyjny podłączony do CLU Grenton (Modbus przez bramkę): temperatury kanałów, wilgotność, filtry, przepływy i sterowanie stanem oraz trybem pracy",
+  "api": 2,
+  "permissions": {},
+  "author": "vCLU Team",
+  "license": "MIT",
+  "docs": [
+    {
+      "title": "Documentation",
+      "file": "README.md"
+    }
+  ],
+  "requires": {
+    "vclu": ">=1.13.0"
+  },
+  "config": {
+    "clu": {
+      "type": "string",
+      "default": "CLU501000171",
+      "description": "Nazwa CLU w vCLU, z którego czytamy obiekty Modbus rekuperatora (np. CLU501000171)"
+    },
+    "interval": {
+      "type": "number",
+      "default": 60,
+      "min": 10,
+      "max": 3600,
+      "description": "Interwał odczytu w sekundach"
+    },
+    "deltaSzyba": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0,
+      "max": 5,
+      "description": "Poprawka odzysku ciepła dla okien (1.0 = okna trzyszybowe)"
+    }
+  },
+  "exports": {
+    "objects": {
+      "rekuperator": {
+        "type": "RecuperatorData",
+        "description": "Aktualne dane rekuperatora"
+      }
+    },
+    "sensors": [
+      {
+        "id": "supplyTemp",
+        "type": "temperature",
+        "unit": "°C",
+        "description": "Temperatura nawiewu"
+      },
+      {
+        "id": "extractTemp",
+        "type": "temperature",
+        "unit": "°C",
+        "description": "Temperatura wyciągu"
+      },
+      {
+        "id": "outdoorTemp",
+        "type": "temperature",
+        "unit": "°C",
+        "description": "Temperatura na zewnątrz (czerpnia)"
+      },
+      {
+        "id": "exhaustTemp",
+        "type": "temperature",
+        "unit": "°C",
+        "description": "Temperatura wyrzutni (liczona)"
+      },
+      {
+        "id": "panelTemp",
+        "type": "temperature",
+        "unit": "°C",
+        "description": "Temperatura panelu"
+      },
+      {
+        "id": "humidity",
+        "type": "humidity",
+        "unit": "%",
+        "description": "Wilgotność względna"
+      },
+      {
+        "id": "panelHumidity",
+        "type": "humidity",
+        "unit": "%",
+        "description": "Wilgotność z panelu"
+      },
+      {
+        "id": "filter",
+        "type": "number",
+        "unit": "%",
+        "description": "Zatkanie filtra"
+      },
+      {
+        "id": "supplyFlow",
+        "type": "number",
+        "unit": "%",
+        "description": "Przepływ nawiewu"
+      },
+      {
+        "id": "extractFlow",
+        "type": "number",
+        "unit": "%",
+        "description": "Przepływ wywiewu"
+      },
+      {
+        "id": "heatRecovery",
+        "type": "number",
+        "unit": "%",
+        "description": "Odzysk ciepła (liczony)"
+      },
+      {
+        "id": "on",
+        "type": "binary_sensor",
+        "description": "Czy rekuperator pracuje (0/1)"
+      },
+      {
+        "id": "ready",
+        "type": "binary_sensor",
+        "description": "Czy plugin ma odczyt (0/1)"
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "type": "switch",
+        "description": "Wlacz / wylacz rekuperator"
+      },
+      {
+        "id": "mode",
+        "type": "number",
+        "description": "Tryb pracy: 2 = normalny, 4 = turbo"
+      }
+    ],
+    "events": [
+      {
+        "name": "rekuperator:updated",
+        "description": "Odczyt rekuperatora został zaktualizowany"
+      },
+      {
+        "name": "rekuperator:error",
+        "description": "Błąd odczytu rekuperatora"
+      }
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "id": "zamel-licznik",
+  "name": "Licznik ZAMEL (Supla)",
+  "version": "1.0.0",
+  "description": "Licznik energii ZAMEL przez Supla (Direct Links): moc, napiecie, prad i licznik kWh z wyliczeniem dziś / miesiąc / rok oraz historia dzienna",
+  "api": 2,
+  "permissions": {
+    "lan": {
+      "ports": [
+        80,
+        443
+      ]
+    }
+  },
+  "author": "vCLU Team",
+  "license": "MIT",
+  "docs": [
+    {
+      "title": "Documentation",
+      "file": "README.md"
+    }
+  ],
+  "requires": {
+    "vclu": ">=1.13.0"
+  },
+  "config": {
+    "directUrl": {
+      "type": "string",
+      "default": "",
+      "description": "Adres Direct Link licznika Supla (http://IP/direct/.../read) - bez logowania i tokena"
+    },
+    "interval": {
+      "type": "number",
+      "default": 30,
+      "min": 5,
+      "max": 3600,
+      "description": "Interwal odczytu w sekundach"
+    },
+    "price": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "description": "Cena za kWh (0 = nie licz kosztu)"
+    }
+  },
+  "exports": {
+    "objects": {
+      "licznik": {
+        "type": "ZamelMeterData",
+        "description": "Aktualne dane licznika ZAMEL i okresy energii"
+      }
+    },
+    "sensors": [
+      {
+        "id": "power",
+        "type": "power",
+        "unit": "W",
+        "description": "Moc czynna"
+      },
+      {
+        "id": "current",
+        "type": "current",
+        "unit": "A",
+        "description": "Prad"
+      },
+      {
+        "id": "voltage",
+        "type": "voltage",
+        "unit": "V",
+        "description": "Napięcie"
+      },
+      {
+        "id": "frequency",
+        "type": "number",
+        "unit": "Hz",
+        "description": "Czestotliwosc"
+      },
+      {
+        "id": "energy",
+        "type": "energy",
+        "unit": "kWh",
+        "description": "Licznik energii pobranej (narastajacy)"
+      },
+      {
+        "id": "reverseEnergy",
+        "type": "energy",
+        "unit": "kWh",
+        "description": "Licznik energii oddanej (narastajacy)"
+      },
+      {
+        "id": "today",
+        "type": "number",
+        "unit": "kWh",
+        "description": "Energia pobrana dzis"
+      },
+      {
+        "id": "month",
+        "type": "number",
+        "unit": "kWh",
+        "description": "Energia pobrana w tym miesiacu"
+      },
+      {
+        "id": "year",
+        "type": "number",
+        "unit": "kWh",
+        "description": "Energia pobrana w tym roku"
+      },
+      {
+        "id": "todayReverse",
+        "type": "number",
+        "unit": "kWh",
+        "description": "Energia oddana dzis"
+      },
+      {
+        "id": "monthReverse",
+        "type": "number",
+        "unit": "kWh",
+        "description": "Energia oddana w tym miesiacu"
+      },
+      {
+        "id": "yearReverse",
+        "type": "number",
+        "unit": "kWh",
+        "description": "Energia oddana w tym roku"
+      },
+      {
+        "id": "costToday",
+        "type": "number",
+        "unit": "",
+        "description": "Koszt energii dzis"
+      },
+      {
+        "id": "costMonth",
+        "type": "number",
+        "unit": "",
+        "description": "Koszt energii w tym miesiacu"
+      },
+      {
+        "id": "costYear",
+        "type": "number",
+        "unit": "",
+        "description": "Koszt energii w tym roku"
+      },
+      {
+        "id": "connected",
+        "type": "binary_sensor",
+        "description": "Czy licznik odpowiada (0/1)"
+      },
+      {
+        "id": "ready",
+        "type": "binary_sensor",
+        "description": "Czy plugin ma odczyt (0/1)"
+      }
+    ],
+    "events": [
+      {
+        "name": "zamel-licznik:updated",
+        "description": "Odczyt licznika zaktualizowany"
+      },
+      {
+        "name": "zamel-licznik:error",
+        "description": "Blad odczytu licznika"
+      }
+    ]
+  }
+}
